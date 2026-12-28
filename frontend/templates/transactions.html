@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Transaksi &amp; OCR | CouplePlanner{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <h1>Transaksi, Split Bill &amp; Scan Struk</h1>
+  <p class="subtitle">Catat pengeluaran bersama, hitung pembagian tagihan, atau scan struk belanja.</p>
+</section>
+
+<section class="two-col">
+  <div class="card">
+    <h2>Catat Transaksi Baru</h2>
+    <form id="transaction-form" class="stack-form">
+      <input type="text" id="tx-title" placeholder="Judul (misal: Makan Malam)" required />
+      <input type="number" id="tx-amount" placeholder="Nominal (Rp)" min="1" required />
+      <div class="row-2">
+        <select id="tx-type">
+          <option value="expense">Pengeluaran</option>
+          <option value="income">Pemasukan</option>
+        </select>
+        <select id="tx-category">
+          <option value="Makan">Makan</option>
+          <option value="Transport">Transport</option>
+          <option value="Hiburan">Hiburan</option>
+          <option value="Tabungan Impian">Tabungan Impian</option>
+          <option value="Lainnya">Lainnya</option>
+        </select>
+      </div>
+      <div class="row-2">
+        <input type="text" id="tx-paid-by" value="Partner A" placeholder="Dibayar oleh" required />
+        <input type="number" id="tx-ratio" value="50" min="0" max="100" placeholder="Porsi Partner A (%)" />
+      </div>
+      <button type="submit" class="btn btn-primary">Simpan Transaksi</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>OCR Receipt Scanner</h2>
+    <form id="ocr-form" class="stack-form">
+      <input type="file" id="receipt-file" accept="image/*" required />
+      <button type="submit" class="btn btn-secondary">Scan Struk</button>
+    </form>
+    <pre id="ocr-result" class="code-box muted">Unggah foto struk untuk mengekstrak merchant &amp; total belanja.</pre>
+
+    <hr />
+    <h2>Kalkulator Split Bill</h2>
+    <form id="split-form" class="stack-form">
+      <input type="number" id="split-total" placeholder="Total Tagihan (Rp)" min="1" required />
+      <div class="row-2">
+        <select id="split-mode">
+          <option value="equal">50 / 50 (Sama Rata)</option>
+          <option value="custom">Persentase Kustom</option>
+        </select>
+        <input type="number" id="split-pct" value="50" min="0" max="100" placeholder="Porsi Partner A (%)" />
+      </div>
+      <button type="submit" class="btn btn-primary">Hitung Split Bill</button>
+    </form>
+    <div id="split-result" class="muted"></div>
+  </div>
+</section>
+
+<section class="card" style="margin-top: 1.5rem;">
+  <h2>Riwayat Transaksi</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Tanggal</th>
+        <th>Judul</th>
+        <th>Kategori</th>
+        <th>Tipe</th>
+        <th>Dibayar Oleh</th>
+        <th>Nominal</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody id="transactions-tbody">
+      <tr><td colspan="7" class="muted">Memuat transaksi...</td></tr>
+    </tbody>
+  </table>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/transactions.js"></script>
+{% endblock %}

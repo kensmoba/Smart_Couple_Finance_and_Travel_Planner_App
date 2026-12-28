@@ -1,0 +1,25 @@
+# Web Framework & Server
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+
+# Database & ORM
+sqlalchemy==2.0.36
+
+# Validation & Config
+pydantic==2.10.4
+python-dotenv==1.0.1
+
+# Data Processing & Analytics
+pandas==2.2.3
+
+# Frontend Templates
+jinja2==3.1.5
+
+# OCR & Image Processing (Placeholder / Ready for Tesseract)
+pillow==11.0.0
+pytesseract==0.3.13
+
+# Testing
+pytest==8.3.4
+httpx==0.28.1

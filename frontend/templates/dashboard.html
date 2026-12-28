@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | CouplePlanner{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <h1>Ringkasan Keuangan Bersama</h1>
+  <p class="subtitle">Pantau saldo bersama, pengeluaran bulanan, dan progres Tabungan Impian.</p>
+</section>
+
+<section class="stats-grid" id="summary-cards">
+  <div class="card stat-card">
+    <span class="stat-label">Saldo Bersama</span>
+    <strong class="stat-value" id="shared-balance">Rp 0</strong>
+  </div>
+  <div class="card stat-card">
+    <span class="stat-label">Pemasukan Bulan Ini</span>
+    <strong class="stat-value text-success" id="total-income">Rp 0</strong>
+  </div>
+  <div class="card stat-card">
+    <span class="stat-label">Pengeluaran Bulan Ini</span>
+    <strong class="stat-value text-danger" id="total-expense">Rp 0</strong>
+  </div>
+</section>
+
+<section class="two-col">
+  <div class="card">
+    <h2>Pengeluaran per Kategori</h2>
+    <ul id="category-breakdown" class="simple-list">
+      <li class="muted">Memuat data...</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Tabungan Impian</h2>
+    <div id="dream-savings-list">
+      <p class="muted">Memuat target tabungan...</p>
+    </div>
+    <form id="dream-goal-form" class="inline-form">
+      <input type="text" id="goal-name" placeholder="Nama Impian (misal: Jepang 2027)" required />
+      <input type="number" id="goal-target" placeholder="Target (Rp)" min="1" required />
+      <input type="number" id="goal-current" placeholder="Terkumpul (Rp)" min="0" value="0" />
+      <button type="submit" class="btn btn-primary">Tambah Target</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}
